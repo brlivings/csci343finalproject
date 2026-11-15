@@ -11,7 +11,7 @@ npm install
 npx expo start        # press i / a, or scan the QR code with Expo Go
 ```
 
-## Screens (12 pages + 3 modals)
+## Screens (10 pages + 3 modals)
 
 | # | Screen | Navigator |
 |---|--------|-----------|
@@ -75,10 +75,7 @@ src/components/              cards, modals, IsoGym 3D renderer, ...
 docs/milestone1/             Milestone 1 paper + mock-up (PDF/DOCX) and generator
 ```
 
-## Milestone 1
+## Milestones
 
-`docs/milestone1/livingston_CSCI343_milestone1.pdf` is the one-page paper (Calibri 12 pt, 1.5 spacing, 1" margins) with the labeled mock-up appended. To regenerate it with your own name:
-
-```bash
-cd docs/milestone1 && python3 make_milestone1.py "First Last" "October 27, 2026"
-```
+* **Milestone 1:** `docs/milestone1/` has the one-page paper, the labeled mock-up images and the script that generates them. It isn't needed to run the app.
+* **Milestone 2:** to submit the source code, delete `node_modules`, then zip the project folder as `lastname_CSCI343_milestone2.zip`. Anyone opening it runs `npm install`, then `npx expo start`.
