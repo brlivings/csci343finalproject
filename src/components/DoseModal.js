@@ -26,8 +26,11 @@ export const SLOTS = [
 
 const NOTE_LIMIT = 140;
 
+// Some regions' decimal keypads type a comma ("2,5"); treat it as a decimal point.
+export const normalizeDose = (text) => text.trim().replace(',', '.');
+
 export function validateDose(text) {
-  const trimmed = text.trim();
+  const trimmed = normalizeDose(text);
   if (!trimmed) return 'Enter a dose.';
   if (!/^\d*\.?\d+$/.test(trimmed)) return 'Use numbers only (e.g. 200 or 2.5).';
   const value = parseFloat(trimmed);
@@ -69,7 +72,7 @@ export default function DoseModal({ visible, compound, mode = 'stack', initial, 
     if (err) return;
     if (note.length > NOTE_LIMIT) return;
 
-    const value = parseFloat(dose);
+    const value = parseFloat(normalizeDose(dose));
     const payload = { compoundId: compound.id, dose: value, unit: compound.dose.unit, slot, note: note.trim() };
 
     if (value > compound.dose.max) {

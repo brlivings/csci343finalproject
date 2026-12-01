@@ -42,8 +42,8 @@ export default function HomeScreen({ navigation }) {
   return (
     <View style={styles.screen}>
       <GradientHeader
-        title={`${greeting}${state.profile.name ? `, ${state.profile.name}` : ''}`}
-        subtitle="Biohacker · your legal-only optimization lab"
+        title={state.profile.name ? `Hi, ${state.profile.name}` : greeting}
+        subtitle={`${state.profile.name ? `${greeting} · ` : ''}your legal-only optimization lab`}
         right={
           <View style={styles.coinPill}>
             <MaterialCommunityIcons name="cash-multiple" size={18} color={COLORS.primaryDark} />

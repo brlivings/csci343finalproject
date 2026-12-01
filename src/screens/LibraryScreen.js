@@ -17,11 +17,13 @@ export default function LibraryScreen({ navigation }) {
   const [favoritesOnly, setFavoritesOnly] = useState(false);
 
   // Only letters, numbers, spaces and a few symbols are allowed in search.
-  const invalidQuery = /[^\w\s\-'().]/.test(query);
+  // iOS types a curly apostrophe (’) by default, so accept it as a normal one.
+  const normalized = query.replace(/[’‘]/g, "'");
+  const invalidQuery = /[^\w\s\-'().]/.test(normalized);
 
   const results = useMemo(() => {
     if (invalidQuery) return [];
-    const q = query.trim().toLowerCase();
+    const q = normalized.trim().toLowerCase();
     return COMPOUNDS.filter((c) => {
       if (family !== 'all' && c.family !== family) return false;
       if (favoritesOnly && !state.favorites.includes(c.id)) return false;
@@ -32,7 +34,7 @@ export default function LibraryScreen({ navigation }) {
         c.benefits.some((b) => b.toLowerCase().includes(q))
       );
     });
-  }, [query, family, favoritesOnly, state.favorites, invalidQuery]);
+  }, [normalized, family, favoritesOnly, state.favorites, invalidQuery]);
 
   const gap = 12;
   const cardWidth = (contentWidth - SIZES.padding * 2 - gap * (columns - 1)) / columns;

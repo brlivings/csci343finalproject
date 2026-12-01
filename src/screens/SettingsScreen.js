@@ -27,7 +27,8 @@ export default function SettingsScreen() {
   }, []);
 
   const saveName = () => {
-    const trimmed = name.trim();
+    // iOS types a curly apostrophe (’) by default; store a plain one.
+    const trimmed = name.trim().replace(/[’‘]/g, "'");
     if (trimmed.length < 2) return setNameError('Name must be at least 2 characters.');
     if (trimmed.length > 20) return setNameError('Name must be 20 characters or fewer.');
     if (!/^[A-Za-z][A-Za-z '-]*$/.test(trimmed)) return setNameError('Letters, spaces, hyphens and apostrophes only.');

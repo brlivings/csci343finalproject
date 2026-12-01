@@ -294,7 +294,8 @@ function DesignModal({ visible, onClose, gym, level, onSave }) {
   }, [visible, gym]);
 
   const save = () => {
-    const trimmed = name.trim();
+    // iOS types a curly apostrophe (’) by default; store a plain one.
+    const trimmed = name.trim().replace(/[’‘]/g, "'");
     if (trimmed.length < 3) return setError('Name must be at least 3 characters.');
     if (trimmed.length > 24) return setError('Name must be 24 characters or fewer.');
     if (!/^[\w\s'&!.-]+$/.test(trimmed)) return setError('Use letters, numbers and basic punctuation only.');

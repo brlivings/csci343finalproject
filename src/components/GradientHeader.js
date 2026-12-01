@@ -27,7 +27,7 @@ export default function GradientHeader({ title, subtitle, right, children, compa
     >
       <View style={styles.row}>
         <View style={styles.titles}>
-          <Text style={[styles.title, { fontSize: s(tight ? SIZES.h2 : SIZES.h1) }]} numberOfLines={1}>
+          <Text style={[styles.title, { fontSize: s(tight ? SIZES.h2 : SIZES.h1) }]} numberOfLines={2}>
             {title}
           </Text>
           {subtitle ? (

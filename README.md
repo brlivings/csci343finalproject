@@ -79,3 +79,4 @@ docs/milestone1/             Milestone 1 paper + mock-up (PDF/DOCX) and generato
 
 * **Milestone 1:** `docs/milestone1/` has the one-page paper, the labeled mock-up images and the script that generates them. It isn't needed to run the app.
 * **Milestone 2:** to submit the source code, delete `node_modules`, then zip the project folder as `lastname_CSCI343_milestone2.zip`. Anyone opening it runs `npm install`, then `npx expo start`.
+* **Milestone 3 (final):** same packaging, named `lastname_CSCI343_milestone3.zip`.
