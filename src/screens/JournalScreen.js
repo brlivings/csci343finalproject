@@ -4,7 +4,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import EmptyState from '../components/EmptyState';
 import { COLORS, FONTS, SIZES } from '../constants/theme';
 import { getCompound } from '../data/compounds';
-import { isSameDay, useBiohacker } from '../context/BiohackerContext';
+import { isSameDay, streakDays, useBiohacker } from '../context/BiohackerContext';
 import useResponsive from '../hooks/useResponsive';
 
 const dayLabel = (iso) => {
@@ -18,7 +18,9 @@ const dayLabel = (iso) => {
 
 export default function JournalScreen() {
   const { state, deleteLog } = useBiohacker();
-  const { contentWidth, isLandscape } = useResponsive();
+  const { contentWidth, isLandscape, width } = useResponsive();
+  // 2×2 stat grid on phones in portrait, one row of four on wider screens.
+  const statBasis = isLandscape || width >= 600 ? '22%' : '45%';
 
   // Flatten logs into day headers + entries for a single FlatList.
   const rows = useMemo(() => {
@@ -45,6 +47,7 @@ export default function JournalScreen() {
     return {
       total: state.logs.length,
       days: days.size,
+      streak: streakDays(state.logs),
       top: top ? getCompound(top[0])?.name : '—',
     };
   }, [state.logs]);
@@ -64,9 +67,10 @@ export default function JournalScreen() {
         contentContainerStyle={styles.list}
         ListHeaderComponent={
           <View style={[styles.stats, isLandscape && { maxWidth: 600, alignSelf: 'center' }]}>
-            <Stat icon="pill" value={stats.total} label="Doses logged" />
-            <Stat icon="calendar-check" value={stats.days} label="Active days" />
-            <Stat icon="trophy-outline" value={stats.top} label="Most taken" small />
+            <Stat icon="pill" value={stats.total} label="Doses logged" basis={statBasis} />
+            <Stat icon="calendar-check" value={stats.days} label="Active days" basis={statBasis} />
+            <Stat icon="fire" value={stats.streak} label="Day streak" basis={statBasis} />
+            <Stat icon="trophy-outline" value={stats.top} label="Most taken" basis={statBasis} small />
           </View>
         }
         ListEmptyComponent={
@@ -98,9 +102,9 @@ export default function JournalScreen() {
   );
 }
 
-function Stat({ icon, value, label, small }) {
+function Stat({ icon, value, label, small, basis }) {
   return (
-    <View style={styles.stat}>
+    <View style={[styles.stat, { flexBasis: basis }]}>
       <MaterialCommunityIcons name={icon} size={22} color={COLORS.primary} />
       <Text style={[styles.statValue, small && { fontSize: SIZES.small }]} numberOfLines={2}>
         {value}
@@ -113,9 +117,9 @@ function Stat({ icon, value, label, small }) {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.background },
   list: { padding: SIZES.padding, paddingBottom: 40 },
-  stats: { flexDirection: 'row', gap: 10, marginBottom: 12 },
+  stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 12 },
   stat: {
-    flex: 1,
+    flexGrow: 1,
     backgroundColor: COLORS.white,
     borderRadius: SIZES.radius,
     padding: 12,

@@ -136,7 +136,7 @@ export default function CompoundDetailScreen({ route, navigation }) {
 
         <View style={styles.actions}>
           <PrimaryButton
-            title={inStack ? 'In your stack' : 'Add to stack'}
+            title={inStack ? 'In stack' : 'Add to stack'}
             icon={inStack ? 'check' : 'plus'}
             onPress={() => setModal('stack')}
             disabled={inStack}

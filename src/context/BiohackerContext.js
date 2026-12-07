@@ -270,3 +270,17 @@ export const isSameDay = (iso, date = new Date()) => {
     d.getDate() === date.getDate()
   );
 };
+
+// Consecutive days with at least one logged dose, ending today (or
+// yesterday, so a streak isn't shown as broken before today's first dose).
+export const streakDays = (logs, now = new Date()) => {
+  const days = new Set(logs.map((l) => new Date(l.takenAt).toDateString()));
+  const cursor = new Date(now);
+  if (!days.has(cursor.toDateString())) cursor.setDate(cursor.getDate() - 1);
+  let streak = 0;
+  while (days.has(cursor.toDateString())) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+};

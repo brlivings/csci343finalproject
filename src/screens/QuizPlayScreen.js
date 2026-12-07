@@ -15,6 +15,8 @@ export default function QuizPlayScreen({ route, navigation }) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState(null);
   const [correct, setCorrect] = useState(0);
+  // Questions answered wrong, shown for review on the results screen.
+  const [missed, setMissed] = useState([]);
   const finished = useRef(false);
   const progress = useRef(new Animated.Value(0)).current;
 
@@ -52,6 +54,7 @@ export default function QuizPlayScreen({ route, navigation }) {
       setCorrect((c) => c + 1);
       buzz('success');
     } else {
+      setMissed((m) => [...m, { id: q.id, prompt: q.prompt, picked: choice, answer: q.answer, explain: q.explain }]);
       buzz();
     }
   };
@@ -65,7 +68,7 @@ export default function QuizPlayScreen({ route, navigation }) {
     finished.current = true;
     const prevXp = state.progress.xp;
     finishQuiz(quiz.id, correct, total);
-    navigation.replace('QuizResult', { quizId: quiz.id, prevXp });
+    navigation.replace('QuizResult', { quizId: quiz.id, prevXp, missed });
   };
 
   const isRight = picked === q.answer;

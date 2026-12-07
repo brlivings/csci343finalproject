@@ -7,7 +7,7 @@ import CompoundCard from '../components/CompoundCard';
 import { COLORS, FONTS, GRADIENTS, LINKS, SHADOW, SIZES } from '../constants/theme';
 import { COMPOUNDS, getCompound } from '../data/compounds';
 import { levelProgress } from '../data/gym';
-import { isSameDay, useBiohacker } from '../context/BiohackerContext';
+import { isSameDay, streakDays, useBiohacker } from '../context/BiohackerContext';
 import useResponsive from '../hooks/useResponsive';
 
 const QUICK_LINKS = [
@@ -36,6 +36,7 @@ export default function HomeScreen({ navigation }) {
   const todayLogs = useMemo(() => state.logs.filter((l) => isSameDay(l.takenAt)), [state.logs]);
   const takenToday = useMemo(() => new Set(todayLogs.map((l) => l.compoundId)), [todayLogs]);
   const stackDone = state.stack.filter((s) => takenToday.has(s.compoundId)).length;
+  const streak = useMemo(() => streakDays(state.logs), [state.logs]);
 
   const go = (route) => navigation.navigate(route);
 
@@ -66,6 +67,12 @@ export default function HomeScreen({ navigation }) {
                 </Text>
                 <View style={styles.barTrack}>
                   <View style={[styles.barFill, { width: `${Math.round(pct * 100)}%` }]} />
+                </View>
+                <View style={styles.streakRow}>
+                  <MaterialCommunityIcons name="fire" size={16} color={COLORS.white} />
+                  <Text style={styles.streakText}>
+                    {streak > 0 ? `${streak}-day logging streak` : 'Log a dose today to start a streak'}
+                  </Text>
                 </View>
               </View>
             </View>
@@ -180,6 +187,8 @@ const styles = StyleSheet.create({
   levelSub: { fontFamily: FONTS.regular, fontSize: SIZES.tiny, color: COLORS.sky },
   barTrack: { height: 8, backgroundColor: 'rgba(255,255,255,0.3)', borderRadius: 4, marginTop: 8, overflow: 'hidden' },
   barFill: { height: 8, backgroundColor: COLORS.white, borderRadius: 4 },
+  streakRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 8 },
+  streakText: { fontFamily: FONTS.medium, fontSize: SIZES.tiny, color: COLORS.white },
   quickRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 18 },
   quick: { alignItems: 'center', flex: 1 },
   quickIcon: {

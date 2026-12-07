@@ -22,6 +22,7 @@ export default function QuizResultScreen({ route, navigation }) {
   const { contentWidth } = useResponsive();
   const result = state.lastQuizResult;
   const quiz = getQuiz(route.params?.quizId);
+  const missed = route.params?.missed ?? [];
   const pop = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -81,6 +82,33 @@ export default function QuizResultScreen({ route, navigation }) {
         style={{ marginTop: 10 }}
       />
       <PrimaryButton title="All quizzes" icon="format-list-bulleted" variant="outline" onPress={() => navigation.goBack()} style={{ marginTop: 10 }} />
+
+      {/* Answer review: turns each quiz into a study session. */}
+      <Text style={styles.reviewTitle}>Review your answers</Text>
+      {missed.length === 0 ? (
+        <View style={styles.perfect}>
+          <MaterialCommunityIcons name="check-decagram" size={24} color={COLORS.success} />
+          <Text style={styles.perfectText}>Perfect score. Nothing to review!</Text>
+        </View>
+      ) : (
+        missed.map((m, i) => (
+          <View key={m.id} style={styles.reviewCard}>
+            <Text style={styles.reviewNum}>
+              Missed {i + 1} of {missed.length}
+            </Text>
+            <Text style={styles.reviewPrompt}>{m.prompt}</Text>
+            <View style={styles.answerRow}>
+              <MaterialCommunityIcons name="close-circle" size={18} color={COLORS.danger} />
+              <Text style={[styles.answerText, { color: COLORS.danger }]}>Your answer: {m.picked}</Text>
+            </View>
+            <View style={styles.answerRow}>
+              <MaterialCommunityIcons name="check-circle" size={18} color={COLORS.success} />
+              <Text style={[styles.answerText, { color: COLORS.success }]}>Correct: {m.answer}</Text>
+            </View>
+            <Text style={styles.reviewExplain}>{m.explain}</Text>
+          </View>
+        ))
+      )}
     </ScrollView>
   );
 }
@@ -130,4 +158,13 @@ const styles = StyleSheet.create({
   },
   levelUpTitle: { fontFamily: FONTS.bold, color: COLORS.primaryDark },
   levelUpText: { fontFamily: FONTS.regular, color: COLORS.text, fontSize: SIZES.small },
+  reviewTitle: { fontFamily: FONTS.semiBold, fontSize: SIZES.h3, color: COLORS.text, marginTop: 24, marginBottom: 8 },
+  perfect: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: COLORS.white, borderRadius: SIZES.radius, padding: 14, borderWidth: 1, borderColor: COLORS.border },
+  perfectText: { fontFamily: FONTS.medium, color: COLORS.success },
+  reviewCard: { backgroundColor: COLORS.white, borderRadius: SIZES.radius, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: COLORS.border, borderLeftWidth: 4, borderLeftColor: COLORS.danger },
+  reviewNum: { fontFamily: FONTS.medium, fontSize: SIZES.tiny, color: COLORS.textMuted },
+  reviewPrompt: { fontFamily: FONTS.semiBold, fontSize: SIZES.body, color: COLORS.text, marginTop: 2, marginBottom: 8 },
+  answerRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 6, marginBottom: 4 },
+  answerText: { flex: 1, fontFamily: FONTS.medium, fontSize: SIZES.small },
+  reviewExplain: { fontFamily: FONTS.regular, fontSize: SIZES.small, color: COLORS.textMuted, lineHeight: 19, marginTop: 4 },
 });
